@@ -1,0 +1,8 @@
+# Footage roles. These clips are held out: tools/extract_frames.py never samples them for training.
+# On top of that, train.py leaves out every frame from the brewery shoot the two Pexels clips come
+# from (Pexels 38806xxx), so the demo lines are scenes the detector has never seen.
+demo:
+  - "38806019"   # Pexels, brewery line, held out but not used (blurry, camera moves)
+  - "38806025"   # Pexels, rotary accumulation table (11.1 s), evaluation only
+  - "38806022"   # Pexels, conveyor into the filler (12.7 s), evaluation and demo
+  - XvndR1MhcNQ  # YouTube CC BY, Michael Stapf, bottle orienter (31 s), evaluation and demo

@@ -1,0 +1,24 @@
+{
+  "seconds": 12.68,
+  "total": 71,
+  "counts": {
+    "good": 0,
+    "no_cap": 0,
+    "low_fill": 0,
+    "unchecked": 71
+  },
+  "rejects": 0,
+  "average_per_min": 336.0,
+  "stops": [],
+  "video": "38806022.mp4",
+  "fps": 25.0,
+  "frames": 318,
+  "line": [
+    0.64,
+    0.35,
+    0.64,
+    0.8
+  ],
+  "processing_fps": 14.8,
+  "inspect": true
+}

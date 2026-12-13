@@ -1,0 +1,29 @@
+{
+  "seconds": 31.13,
+  "total": 88,
+  "counts": {
+    "good": 0,
+    "no_cap": 0,
+    "low_fill": 0,
+    "unchecked": 88
+  },
+  "rejects": 0,
+  "average_per_min": 169.6,
+  "stops": [
+    [
+      29.6,
+      null
+    ]
+  ],
+  "video": "XvndR1MhcNQ.mp4",
+  "fps": 29.97002997002997,
+  "frames": 934,
+  "line": [
+    0.74,
+    0.15,
+    0.74,
+    0.9
+  ],
+  "processing_fps": 16.0,
+  "inspect": false
+}

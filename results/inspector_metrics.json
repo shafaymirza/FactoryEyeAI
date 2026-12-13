@@ -1,0 +1,44 @@
+{
+  "train_hours": 0.04,
+  "test_accuracy": 0.8959,
+  "labels": [
+    "good",
+    "low_fill",
+    "no_cap"
+  ],
+  "confusion": [
+    [
+      109,
+      0,
+      11
+    ],
+    [
+      0,
+      48,
+      1
+    ],
+    [
+      10,
+      1,
+      41
+    ]
+  ],
+  "per_class": {
+    "good": {
+      "support": 120,
+      "precision": 0.916,
+      "recall": 0.9083
+    },
+    "low_fill": {
+      "support": 49,
+      "precision": 0.9796,
+      "recall": 0.9796
+    },
+    "no_cap": {
+      "support": 52,
+      "precision": 0.7736,
+      "recall": 0.7885
+    }
+  },
+  "test_images": 221
+}

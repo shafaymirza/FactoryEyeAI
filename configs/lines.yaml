@@ -1,0 +1,31 @@
+# Counting line per demo clip. Coordinates are fractions of the frame: x1 y1 x2 y2.
+# A bottle is counted once, when its tracked centre crosses the line.
+
+defaults:
+  detector: weights/bottle_yolo11n.pt
+  inspector: weights/quality_yolo11s-cls.pt
+  imgsz: 640
+  conf: 0.20
+  tracker: bytetrack_fastline.yaml
+  stride: 1
+  min_hits: 2
+  stop_after: 4.0
+  inspect: true
+
+clips:
+  "38806025":
+    title: Rotary accumulation table
+    source: "Video: Kiwi and Camera, Pexels"
+    line: [0.50, 0.42, 0.50, 0.80]
+
+  "38806022":
+    title: Conveyor into the filler
+    source: "Video: Kiwi and Camera, Pexels"
+    line: [0.64, 0.35, 0.64, 0.80]
+
+  XvndR1MhcNQ:
+    title: Bottle orienter, empty bottles
+    source: "Video: Michael Stapf, YouTube, CC BY"
+    line: [0.74, 0.15, 0.74, 0.90]
+    inspect: false        # bottles are empty and uncapped here by design, so the quality check is off
+    stop_after: 1.2       # about 180 bottles/min here, so 1.2 s empty is roughly four missing bottles

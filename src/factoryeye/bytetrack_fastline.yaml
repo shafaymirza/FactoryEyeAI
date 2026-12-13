@@ -1,0 +1,11 @@
+# ByteTrack for fast production lines. On a fast line a bottle can move almost its own width
+# between frames, so boxes in consecutive frames overlap very little. The defaults need an IoU of
+# about 0.2 to link them; this config accepts a much smaller overlap (match_thresh is 1 - IoU).
+# Neighbouring bottles on a line never overlap each other, so this does not swap identities.
+tracker_type: bytetrack
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 30
+match_thresh: 0.97
+fuse_score: False

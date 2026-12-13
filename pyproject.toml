@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factoryeye"
+version = "1.0.0"
+description = "Counts bottles on a production line, tracks throughput and line stops, and flags missing caps and low fill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-only" }
+authors = [{ name = "Shafay Mirza" }]
+dependencies = [
+  "ultralytics>=8.3",
+  "lap>=0.5",
+  "opencv-python>=4.8",
+  "numpy",
+  "pillow",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+factoryeye = "factoryeye.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+factoryeye = ["*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
