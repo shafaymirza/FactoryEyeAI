@@ -4,11 +4,11 @@
 
 **A bottle counter for real production lines.** It counts every bottle once as it passes a line on the screen, shows throughput per minute, raises a line stop alert when bottles stop coming, and flags missing caps and low fill when the camera is close enough to judge.
 
-<img src="assets/demo.gif" width="760" alt="FactoryEye counting bottles on a conveyor, with live totals, throughput chart and a table of the latest bottles">
+<img src="assets/demo.gif" width="760" alt="FactoryEye counting bottles on a conveyor, with a running total and the bottles per minute beside the video">
 
-[Watch the full screen recording](https://github.com/shafaymirza/FactoryEyeAI/releases/download/v1.0/FactoryEyeAI_demo.mp4)
+[Watch the 30 second demo](https://github.com/shafaymirza/FactoryEyeAI/releases/download/v1.0/FactoryEyeAI_demo.mp4)
 
-<sub>An unedited screen recording of the app running live on a laptop CPU: two real lines played one after the other, nothing cut, no sound. The video plays at the speed the app processes it, about half of real time.</sub>
+<sub>An edited demo built by <code>tools/make_reel.py</code>. The boxes, counts, rates and the stop alert come from the same detector, tracker, counter and line statistics as the app, drawn on a larger panel that is readable on a phone. Some shots are slowed down or cropped.</sub>
 
 </div>
 
@@ -80,14 +80,14 @@ These are clean photos and close to the ceiling. The counting test above is the 
 
 <img src="assets/inspector_confusion.png" width="420" alt="Confusion matrix of the cap and fill classifier on held-out crops">
 
-**What the demo does not show.** I found no freely licensed footage of a real line with real missing caps or underfilled bottles, so the reject flags are only tested on the dataset crops above. In the demo clips the bottles are 100 to 160 pixels tall, while 90% of the classifier's training bottles are 223 pixels or taller. Rather than guess, FactoryEye only judges bottles at least 200 pixels tall (`min_inspect_px`) and marks smaller ones "Not checked". That is why the demo shows every bottle as not checked. On the orienter the bottles are empty and open by design, so the check is switched off there.
+**Not proven on a moving line.** I found no freely licensed footage of a real line with real missing caps or underfilled bottles, so the demo shows this check on held-out test photos only. I also tried the classifier on new line footage with large, clearly capped bottles, and it often called them "No cap". It learned from a few photo sets and does not carry over to a new camera and bottle type by itself, so retrain it on your own line before trusting a reject. The counting does not depend on it. FactoryEye only judges bottles at least 200 pixels tall (`min_inspect_px`) and marks smaller ones "Not checked"; use `--no-inspect` to switch the check off.
 
 ## Known limits
 
 - Heavy motion blur at high line speed still costs detections (rotary table above). A faster shutter or a camera closer to the line would help more than a bigger model.
-- The cap and fill check needs a close view. With a camera at normal line-overview distance it reports bottles as not checked.
+- The cap and fill check does not transfer to unseen lines without retraining (see above), and it needs a close view. With a camera at normal line-overview distance it reports bottles as not checked.
 - No-cap is the weakest class (0.77 precision on held-out crops). One frame cannot flag a bottle: it needs 3 frames and a 0.75 mean confidence.
-- The live window runs on a laptop CPU at about 13 to 14 frames per second (YOLO11n, 1440x810 window), so 25 and 30 fps video plays about half as fast as real time. Every frame is processed; none are skipped, because skipping frames on a fast line breaks tracking. The footer of the dashboard shows the processing speed next to the video frame rate.
+- The live window runs on a laptop CPU at about 13 to 14 frames per second (YOLO11n, 1440x810 window), so 25 and 30 fps video plays about half as fast as real time in the app (the demo video is rendered offline). Every frame is processed; none are skipped, because skipping frames on a fast line breaks tracking. The footer of the dashboard shows the processing speed next to the video frame rate.
 - Counts are only as good as the line position. Put it where bottles are separated and fully visible.
 
 ## Train it yourself
@@ -105,6 +105,7 @@ kaggle kernels push -p kaggle/train
 python tools/frame_sheets.py VIDEO --box 0.4,0.3,0.6,0.7   # hand-count helper: every frame around the line
 python tools/slitscan.py VIDEO                             # hand-count helper: one stripe per bottle
 factoryeye eval                                            # counting table against configs/ground_truth.yaml
+python tools/make_reel.py                                  # rebuild the demo video (needs the footage in data/ and ffmpeg)
 pytest
 ```
 
@@ -115,6 +116,9 @@ Class mapping for the cap and fill classifier: Big Cola "Perfect" and "no label"
 Demo and evaluation footage:
 - [Automated Beer Bottle Production Line](https://www.pexels.com/video/automated-beer-bottle-production-line-38806022/) and [Modern Brewery Bottling Line Operation](https://www.pexels.com/video/modern-brewery-bottling-line-operation-38806025/) by Kiwi and Camera, Pexels licence
 - [MSA Flaschenausrichter / Bottle Orienter](https://www.youtube.com/watch?v=XvndR1MhcNQ) by Michael Stapf, YouTube, CC BY
+- Demo only: [Complete PET Bottle Filling Line](https://www.youtube.com/watch?v=t-3B_AgCQyU) by PET Technologies and [Automatic Glass Bottle Beer Filling Line](https://www.youtube.com/watch?v=bWdO10wH0QM) by PESTOPACK, YouTube, CC BY. Neither video was used in training, though other videos from both channels were.
+
+Footage in the demo is cropped, cut, partly slowed down and has overlays added.
 
 Datasets:
 - [Big Cola Bottles Dataset for YOLO Quality Control](https://www.kaggle.com/datasets/youssefeldemerdashh/big-cola-bottles-dataset-for-yolo-quality-control), Apache 2.0
